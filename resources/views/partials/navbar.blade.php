@@ -57,17 +57,35 @@
                     Tentang
                 </a>
 
-                <!-- PENDAFTARAN -->
-                <a class="nav-link"
-                   href="{{ url('/pendaftaran') }}">
-                    Pendaftaran
+                <!-- DAFTAR VISITOR -->
+                <a class="nav-link {{ request()->routeIs('visitor.register*') ? 'active' : '' }}"
+                   href="{{ route('visitor.register') }}">
+                    Daftar Visitor
                 </a>
 
-                <!-- PROFIL: SELALU DITAMPILKAN -->
-                <a class="nav-link {{ request()->routeIs('profile') ? 'active' : '' }}"
-                   href="{{ route('profile') }}">
-                    Profil
-                </a>
+                @auth
+
+                    <!-- PENDAFTARAN STAFF -->
+                    <a class="nav-link {{ request()->routeIs('pendaftaran.*') ? 'active' : '' }}"
+                       href="{{ route('pendaftaran.create') }}">
+                        Pendaftaran
+                    </a>
+
+                    <!-- DATA PESERTA UNTUK ADMIN DAN OPERATOR -->
+                    @if (in_array(auth()->user()->role, ['admin', 'operator']))
+                        <a class="nav-link {{ request()->routeIs('participants.*') ? 'active' : '' }}"
+                           href="{{ route('participants.index') }}">
+                            Data Peserta
+                        </a>
+                    @endif
+
+                    <!-- PROFIL -->
+                    <a class="nav-link {{ request()->routeIs('profile') ? 'active' : '' }}"
+                       href="{{ route('profile') }}">
+                        Profil
+                    </a>
+
+                @endauth
 
             </div>
         </nav>

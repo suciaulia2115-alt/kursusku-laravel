@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Course;
@@ -72,6 +73,13 @@ class CourseController extends Controller
 
     public function destroy(Course $course)
     {
+        // Hanya Admin yang boleh menghapus kursus
+        abort_unless(
+            auth()->check() && auth()->user()->role === 'admin',
+            403,
+            'Maaf, hanya Admin yang boleh menghapus kursus.'
+        );
+
         $course->delete();
 
         return to_route('courses.index')

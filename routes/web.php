@@ -4,6 +4,8 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\VisitorRegistrationController;
+use App\Http\Controllers\ParticipantController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,39 +19,43 @@ Route::get('/', [HomeController::class, 'index'])
 
 /*
 |--------------------------------------------------------------------------
+| PENDAFTARAN VISITOR TANPA LOGIN - UAS
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/daftar-visitor', [VisitorRegistrationController::class, 'create'])
+    ->name('visitor.register');
+
+Route::post('/daftar-visitor', [VisitorRegistrationController::class, 'store'])
+    ->name('visitor.register.store');
+
+/*
+|--------------------------------------------------------------------------
 | LOGIN DAN AUTENTIKASI
 |--------------------------------------------------------------------------
 */
 
-// Halaman login
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
-// Proses login
 Route::post('/login', [AuthController::class, 'login'])
     ->name('login.process');
 
-// Halaman lupa password
 Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])
     ->name('password.request');
 
-// Proses pemeriksaan email
 Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])
     ->name('password.email');
 
-// Halaman ubah password langsung (praktikum lokal)
 Route::get('/change-password', [AuthController::class, 'showLocalPasswordForm'])
     ->name('password.local.form');
 
-// Proses menyimpan password baru
 Route::post('/change-password', [AuthController::class, 'updateLocalPassword'])
     ->name('password.local.update');
 
-// Halaman reset password menggunakan token Laravel
 Route::get('/reset-password/{token}', [AuthController::class, 'showResetPassword'])
     ->name('password.reset');
 
-// Proses reset password menggunakan token Laravel
 Route::post('/reset-password', [AuthController::class, 'resetPassword'])
     ->name('password.update');
 
@@ -61,11 +67,9 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword'])
 
 Route::middleware('auth')->group(function () {
 
-    // Halaman profile
     Route::get('/profile', [AuthController::class, 'profile'])
         ->name('profile');
 
-    // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
@@ -73,24 +77,49 @@ Route::middleware('auth')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| PENDAFTARAN KURSUS - PERTEMUAN 12
+| DATA PESERTA - ADMIN DAN OPERATOR
 |--------------------------------------------------------------------------
 */
 
-Route::resource('enrollments', EnrollmentController::class)
-    ->only(['index', 'create', 'store']);
+// Admin dan Operator boleh melihat, menambah, dan mengedit peserta.
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    Route::resource('participants', ParticipantController::class)
+        ->except(['destroy']);
+
+});
 
 /*
 |--------------------------------------------------------------------------
-| PENDAFTARAN LAMA
+| HAPUS PESERTA - KHUSUS ADMIN
 |--------------------------------------------------------------------------
 */
 
-Route::get('/pendaftaran', [EnrollmentController::class, 'create'])
-    ->name('pendaftaran.create');
+Route::middleware(['auth', 'role:admin'])->group(function () {
 
-Route::post('/pendaftaran/preview', [EnrollmentController::class, 'store'])
-    ->name('pendaftaran.preview');
+    Route::delete('/participants/{participant}', [ParticipantController::class, 'destroy'])
+        ->name('participants.destroy');
+
+});
+
+/*
+|--------------------------------------------------------------------------
+| ENROLLMENT DAN PENDAFTARAN KURSUS - ADMIN DAN OPERATOR
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    Route::resource('enrollments', EnrollmentController::class)
+        ->only(['index', 'create', 'store']);
+
+    Route::get('/pendaftaran', [EnrollmentController::class, 'create'])
+        ->name('pendaftaran.create');
+
+    Route::post('/pendaftaran/preview', [EnrollmentController::class, 'store'])
+        ->name('pendaftaran.preview');
+
+});
 
 /*
 |--------------------------------------------------------------------------
@@ -125,11 +154,15 @@ Route::get('/courses/{course}/availability', function (int $course) {
 
 /*
 |--------------------------------------------------------------------------
-| CRUD KURSUS - PERTEMUAN 10
+| CRUD KURSUS - ADMIN DAN OPERATOR
 |--------------------------------------------------------------------------
 */
 
-Route::resource('courses', CourseController::class);
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    Route::resource('courses', CourseController::class);
+
+});
 
 /*
 |--------------------------------------------------------------------------

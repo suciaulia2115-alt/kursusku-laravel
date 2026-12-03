@@ -224,20 +224,22 @@
                                             Edit
                                         </a>
 
-                                        <!-- HAPUS -->
-                                        <form action="{{ route('courses.destroy', $course->id) }}"
-                                              method="POST"
-                                              onsubmit="return confirm('Apakah kamu yakin ingin menghapus kursus ini?')">
+                                        <!-- HAPUS: KHUSUS ADMIN -->
+                                        @if (auth()->check() && auth()->user()->role === 'admin')
+                                            <form action="{{ route('courses.destroy', $course->id) }}"
+                                                  method="POST"
+                                                  onsubmit="return confirm('Apakah kamu yakin ingin menghapus kursus ini?')">
 
-                                            @csrf
-                                            @method('DELETE')
+                                                @csrf
+                                                @method('DELETE')
 
-                                            <button type="submit"
-                                                    class="btn btn-sm btn-outline-danger">
-                                                Hapus
-                                            </button>
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger">
+                                                    Hapus
+                                                </button>
 
-                                        </form>
+                                            </form>
+                                        @endif
 
                                     </div>
                                 </td>
