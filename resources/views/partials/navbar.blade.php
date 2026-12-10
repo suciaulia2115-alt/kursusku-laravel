@@ -5,9 +5,7 @@
         <a href="{{ route('home') }}"
            class="brand"
            aria-label="KursusKu Beranda">
-
             <span class="brand-mark">K</span>
-
             <span>
                 Kursus<span class="brand-gold">Ku</span>
             </span>
@@ -22,7 +20,6 @@
             aria-controls="mainNavbar"
             aria-expanded="false"
             aria-label="Buka menu navigasi">
-
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -65,18 +62,38 @@
 
                 @auth
 
-                    <!-- PENDAFTARAN STAFF -->
-                    <a class="nav-link {{ request()->routeIs('pendaftaran.*') ? 'active' : '' }}"
-                       href="{{ route('pendaftaran.create') }}">
-                        Pendaftaran
-                    </a>
-
-                    <!-- DATA PESERTA UNTUK ADMIN DAN OPERATOR -->
                     @if (in_array(auth()->user()->role, ['admin', 'operator']))
+
+                        <!-- DASHBOARD -->
+                        <a class="nav-link {{ request()->routeIs('dashboard.*') ? 'active' : '' }}"
+                           href="{{ route('dashboard.index') }}">
+                            Dashboard
+                        </a>
+
+                        <!-- PENDAFTARAN -->
+                        <a class="nav-link {{ request()->routeIs('pendaftaran.*') ? 'active' : '' }}"
+                           href="{{ route('pendaftaran.create') }}">
+                            Pendaftaran
+                        </a>
+
+                        <!-- DATA PESERTA -->
                         <a class="nav-link {{ request()->routeIs('participants.*') ? 'active' : '' }}"
                            href="{{ route('participants.index') }}">
                             Data Peserta
                         </a>
+
+                        <!-- AUDIT LOG -->
+                        <a class="nav-link {{ request()->routeIs('audit-logs.*') ? 'active' : '' }}"
+                           href="{{ route('audit-logs.index') }}">
+                            Audit Log
+                        </a>
+
+                        <!-- LAPORAN -->
+                        <a class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}"
+                           href="{{ route('reports.index') }}">
+                            Laporan
+                        </a>
+
                     @endif
 
                     <!-- PROFIL -->
@@ -105,7 +122,6 @@
                       method="POST"
                       class="d-none d-lg-inline-flex">
                     @csrf
-
                     <button type="submit"
                             class="nav-login-button border-0">
                         Logout

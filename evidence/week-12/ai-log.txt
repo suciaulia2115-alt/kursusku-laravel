@@ -1,6 +1,6 @@
 AI USAGE LOG – PERTEMUAN 12
 
-Nama Proyek: KursusKu  
+Nama Proyek: KursusKu-Laravel
 Materi: Relasi Database dan Enrollment  
 Teknologi: Laravel, PHP, MySQL
 

@@ -565,3 +565,254 @@ a{text-decoration:none;color:inherit}button{font:inherit}.container{width:min(14
         display: none;
     }
 }
+
+/* =========================================
+   AUDIT LOG - PREMIUM MOCHA LUXURY
+========================================= */
+
+.audit-page {
+    min-height: 85vh;
+    padding: 55px 22px 80px;
+    background:
+        radial-gradient(circle at top right, #eadccd 0%, transparent 35%),
+        linear-gradient(135deg, #f8f3ed, #f2e9df);
+}
+
+.audit-container {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.audit-heading {
+    margin-bottom: 30px;
+}
+
+.audit-kicker {
+    display: inline-block;
+    color: #a98469;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.audit-heading h1 {
+    margin: 12px 0 8px;
+    color: #321f1a;
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.audit-heading p {
+    color: #795747;
+    font-size: 14px;
+}
+
+.audit-card {
+    padding: 28px;
+    overflow: hidden;
+    background: rgba(255, 253, 250, 0.96);
+    border: 1px solid #e7d8c9;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(50, 31, 26, 0.09);
+}
+
+/* FILTER */
+
+.audit-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.audit-filter select,
+.audit-filter input {
+    min-height: 44px;
+    padding: 10px 14px;
+    color: #51372e;
+    background: #fffdfb;
+    border: 1px solid #ddcbb9;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    transition: 0.25s ease;
+}
+
+.audit-filter select:focus,
+.audit-filter input:focus {
+    border-color: #a98469;
+    box-shadow: 0 0 0 3px rgba(169, 132, 105, 0.13);
+}
+
+.audit-filter button {
+    min-height: 44px;
+    padding: 10px 22px;
+    color: #fffaf5;
+    background: linear-gradient(135deg, #51372e, #795747);
+    border: 1px solid #795747;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.audit-filter button:hover {
+    background: linear-gradient(135deg, #321f1a, #51372e);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(50, 31, 26, 0.18);
+}
+
+.audit-filter a {
+    padding: 11px 14px;
+    color: #795747;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.audit-filter a:hover {
+    color: #321f1a;
+}
+
+/* TABLE */
+
+.audit-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #eadfd4;
+    border-radius: 13px;
+}
+
+.audit-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.audit-table th {
+    padding: 17px 14px;
+    color: #fdf8f2;
+    background: linear-gradient(135deg, #321f1a, #604536);
+    text-align: left;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.audit-table td {
+    padding: 15px 14px;
+    color: #51372e;
+    border-bottom: 1px solid #eee5dc;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.audit-table tbody tr {
+    background: #fffdfb;
+    transition: background 0.2s ease;
+}
+
+.audit-table tbody tr:nth-child(even) {
+    background: #fbf7f2;
+}
+
+.audit-table tbody tr:hover {
+    background: #f3e9de;
+}
+
+.audit-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ACTION BADGES */
+
+.audit-badge {
+    display: inline-block;
+    min-width: 75px;
+    padding: 6px 11px;
+    border-radius: 30px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.audit-badge.create {
+    color: #386044;
+    background: #e6f0e6;
+    border: 1px solid #c9dfca;
+}
+
+.audit-badge.update {
+    color: #76551e;
+    background: #f7efd9;
+    border: 1px solid #ead9ad;
+}
+
+.audit-badge.delete {
+    color: #984a42;
+    background: #f8e6e2;
+    border: 1px solid #edcbc5;
+}
+
+.audit-empty {
+    padding: 40px !important;
+    color: #a98469 !important;
+    text-align: center;
+}
+
+/* PAGINATION */
+
+.audit-pagination {
+    margin-top: 25px;
+}
+
+.audit-pagination nav {
+    display: flex;
+    justify-content: center;
+}
+
+.audit-pagination a,
+.audit-pagination span {
+    border-color: #e5d5c5 !important;
+    color: #795747 !important;
+}
+
+.audit-pagination [aria-current="page"] span {
+    color: #fff !important;
+    background: #51372e !important;
+    border-color: #51372e !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .audit-page {
+        padding: 35px 14px 55px;
+    }
+
+    .audit-card {
+        padding: 17px;
+        border-radius: 15px;
+    }
+
+    .audit-filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .audit-filter select,
+    .audit-filter input,
+    .audit-filter button {
+        width: 100%;
+    }
+
+    .audit-heading h1 {
+        font-size: 27px;
+    }
+}

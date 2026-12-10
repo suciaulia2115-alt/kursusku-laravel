@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Data Peserta - KursusKu')
@@ -7,6 +8,7 @@
 <section class="participant-page">
     <div class="participant-container">
 
+        {{-- HEADER --}}
         <div class="participant-heading">
             <div>
                 <span class="participant-kicker">MANAJEMEN PESERTA</span>
@@ -19,12 +21,20 @@
             </a>
         </div>
 
+        {{-- NOTIFIKASI --}}
         @if (session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
             </div>
         @endif
 
+        @if (session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        {{-- DAFTAR PESERTA --}}
         <div class="participant-card">
 
             <div class="participant-card-heading">
@@ -56,10 +66,12 @@
                         @forelse ($participants as $participant)
                             <tr>
 
+                                {{-- NOMOR --}}
                                 <td>
                                     {{ $participants->firstItem() + $loop->index }}
                                 </td>
 
+                                {{-- IDENTITAS PESERTA --}}
                                 <td>
                                     <div class="participant-identity">
 
@@ -95,14 +107,17 @@
                                     </div>
                                 </td>
 
+                                {{-- EMAIL --}}
                                 <td>
                                     {{ $participant->email }}
                                 </td>
 
+                                {{-- TELEPON --}}
                                 <td>
                                     {{ $participant->phone ?: '-' }}
                                 </td>
 
+                                {{-- KURSUS --}}
                                 <td>
                                     @forelse ($participant->enrollments as $enrollment)
 
@@ -119,13 +134,52 @@
                                     @endforelse
                                 </td>
 
+                                {{-- AKSI --}}
                                 <td>
-                                    <a
-                                        href="{{ route('participants.show', $participant) }}"
-                                        class="detail-button"
-                                    >
-                                        Detail
-                                    </a>
+                                    <div class="participant-actions">
+
+                                        {{-- DETAIL --}}
+                                        <a
+                                            href="{{ route('participants.show', $participant) }}"
+                                            class="detail-button"
+                                        >
+                                            Detail
+                                        </a>
+
+                                        {{-- EDIT: ADMIN DAN OPERATOR --}}
+                                        @if (auth()->check() && in_array(auth()->user()->role, ['admin', 'operator']))
+
+                                            <a
+                                                href="{{ route('participants.edit', $participant) }}"
+                                                class="edit-button"
+                                            >
+                                                Edit
+                                            </a>
+
+                                        @endif
+
+                                        {{-- HAPUS: KHUSUS ADMIN --}}
+                                        @if (auth()->check() && auth()->user()->role === 'admin')
+
+                                            <form
+                                                action="{{ route('participants.destroy', $participant) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('Apakah kamu yakin ingin menghapus peserta {{ addslashes($participant->name) }}? Data yang dihapus tidak dapat dikembalikan.')"
+                                            >
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button
+                                                    type="submit"
+                                                    class="delete-button"
+                                                >
+                                                    Hapus
+                                                </button>
+                                            </form>
+
+                                        @endif
+
+                                    </div>
                                 </td>
 
                             </tr>
@@ -144,6 +198,7 @@
                 </table>
             </div>
 
+            {{-- PAGINATION --}}
             <div class="participant-pagination">
                 {{ $participants->links() }}
             </div>
@@ -154,6 +209,11 @@
 </section>
 
 <style>
+
+/* ================================
+   HALAMAN PESERTA
+================================ */
+
 .participant-page {
     min-height: 75vh;
     padding: 55px 20px;
@@ -164,6 +224,10 @@
     max-width: 1250px;
     margin: auto;
 }
+
+/* ================================
+   HEADER
+================================ */
 
 .participant-heading {
     display: flex;
@@ -193,6 +257,10 @@
     margin-bottom: 0;
 }
 
+/* ================================
+   TOMBOL
+================================ */
+
 .back-button,
 .detail-button {
     display: inline-block;
@@ -202,6 +270,7 @@
     background: #493323;
     color: #fffaf2;
     font-weight: 600;
+    border: none;
 }
 
 .back-button:hover,
@@ -209,6 +278,51 @@
     background: #765436;
     color: white;
 }
+
+/* TOMBOL EDIT */
+
+.edit-button {
+    display: inline-block;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 9px;
+    background: #b18a58;
+    color: #fffaf2;
+    font-weight: 600;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.edit-button:hover {
+    background: #8e693d;
+    color: white;
+}
+
+/* TOMBOL HAPUS */
+
+.delete-button {
+    display: inline-block;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #9b3d32;
+    color: #fffaf2;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.delete-button:hover {
+    background: #762c25;
+}
+
+.participant-actions form {
+    margin: 0;
+}
+
+/* ================================
+   CARD PESERTA
+================================ */
 
 .participant-card {
     background: #fffdfa;
@@ -241,6 +355,10 @@
     font-size: 13px;
 }
 
+/* ================================
+   TABEL
+================================ */
+
 .participant-table {
     width: 100%;
     border-collapse: collapse;
@@ -261,6 +379,10 @@
     border-bottom: 1px solid #eee5da;
     vertical-align: middle;
 }
+
+/* ================================
+   IDENTITAS DAN FOTO
+================================ */
 
 .participant-identity {
     display: flex;
@@ -288,6 +410,10 @@
     font-size: 18px;
 }
 
+/* ================================
+   TAG KURSUS
+================================ */
+
 .course-tag {
     display: inline-block;
     margin: 2px;
@@ -298,20 +424,48 @@
     font-size: 12px;
 }
 
+/* ================================
+   AKSI
+================================ */
+
+.participant-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ================================
+   DATA KOSONG
+================================ */
+
 .empty-data {
     text-align: center;
     padding: 35px !important;
     color: #8a7b6b;
 }
 
+/* ================================
+   PAGINATION
+================================ */
+
 .participant-pagination {
     margin-top: 22px;
 }
 
+/* ================================
+   RESPONSIVE
+================================ */
+
 @media (max-width: 768px) {
+
     .participant-heading {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .participant-heading h1 {
+        font-size: 30px;
     }
 
     .participant-card {
@@ -322,7 +476,13 @@
         align-items: flex-start;
         flex-direction: column;
     }
+
+    .participant-table {
+        min-width: 850px;
+    }
+
 }
+
 </style>
 
 @endsection

@@ -1,11 +1,14 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\VisitorRegistrationController;
 use App\Http\Controllers\ParticipantController;
+use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\ExportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,7 +22,7 @@ Route::get('/', [HomeController::class, 'index'])
 
 /*
 |--------------------------------------------------------------------------
-| PENDAFTARAN VISITOR TANPA LOGIN - UAS
+| PENDAFTARAN VISITOR TANPA LOGIN
 |--------------------------------------------------------------------------
 */
 
@@ -77,11 +80,36 @@ Route::middleware('auth')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
+| DASHBOARD - ADMIN DAN OPERATOR
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard.index');
+
+});
+
+/*
+|--------------------------------------------------------------------------
+| AUDIT LOG - ADMIN DAN OPERATOR
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    Route::get('/audit-logs', [AuditLogController::class, 'index'])
+        ->name('audit-logs.index');
+
+});
+
+/*
+|--------------------------------------------------------------------------
 | DATA PESERTA - ADMIN DAN OPERATOR
 |--------------------------------------------------------------------------
 */
 
-// Admin dan Operator boleh melihat, menambah, dan mengedit peserta.
 Route::middleware(['auth', 'role:admin,operator'])->group(function () {
 
     Route::resource('participants', ParticipantController::class)
@@ -104,7 +132,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| ENROLLMENT DAN PENDAFTARAN KURSUS - ADMIN DAN OPERATOR
+| ENROLLMENT DAN PENDAFTARAN KURSUS
 |--------------------------------------------------------------------------
 */
 
@@ -161,6 +189,25 @@ Route::get('/courses/{course}/availability', function (int $course) {
 Route::middleware(['auth', 'role:admin,operator'])->group(function () {
 
     Route::resource('courses', CourseController::class);
+
+});
+
+/*
+|--------------------------------------------------------------------------
+| LAPORAN DAN EXPORT CSV/PDF - ADMIN DAN OPERATOR
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    Route::get('/reports', [ExportController::class, 'index'])
+        ->name('reports.index');
+
+    Route::get('/reports/export/csv', [ExportController::class, 'csv'])
+        ->name('reports.csv');
+
+    Route::get('/reports/export/pdf', [ExportController::class, 'pdf'])
+        ->name('reports.pdf');
 
 });
 
